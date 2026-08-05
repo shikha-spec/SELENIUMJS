@@ -11,7 +11,6 @@ function addResult(testCase, status, remarks, executionTime = '-') {
     Remarks: remarks,
   });
 }
-
 (async () => {
   let driver = await new Builder().forBrowser('chrome').build();
 

@@ -11,7 +11,9 @@ const{ Builder , By } = require("selenium-webdriver");
     await driver.executeScript("arguments[0].click()", Register);
     //await driver.findElement(By.xpath("//a[normalize-space()='Register Now']")).click();
     await driver.sleep(4000);
-    await driver.manage().window().maximize();
+    await driver.manage().wind
+    
+    ow().maximize();
     await driver.findElement(By.xpath("//input[@id='reg_fullname']"))
     .sendKeys("Test User");
     await driver.findElement(By.xpath("//input[@id='reg_email']"))

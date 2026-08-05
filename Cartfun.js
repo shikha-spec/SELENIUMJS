@@ -136,7 +136,6 @@ const { Builder, By } = require('selenium-webdriver');
         let placeorder = await driver.findElement(By.xpath("//button[@id='place_order']"));
         await driver.executeScript("arguments[0].scrollIntoView({block: 'center'})", placeorder);
         await driver.executeScript("arguments[0].click()", placeorder);
-
         await driver.sleep(7000);
 
         console.log("Test completed successfully.");
