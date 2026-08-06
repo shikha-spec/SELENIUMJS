@@ -58,7 +58,6 @@ async function selectVariant(driver) {
 }
 
 async function addToCart(driver, quantity = 1) {
-  // Set quantity if a quantity input is present
   try {
     const qtyInput = await driver.findElement(By.css("input.qty, input[name='quantity']"));
     await qtyInput.clear();
@@ -74,12 +73,12 @@ async function addToCart(driver, quantity = 1) {
   await driver.wait(until.elementIsEnabled(addToCartBtn), TIMEOUT);
   await addToCartBtn.click();
 
-  // WooCommerce typically shows an "added to cart" confirmation or updates the mini-cart via AJAX
-  await driver.sleep(2000); // allow AJAX cart update to complete
+  
+  await driver.sleep(2000); 
 }
 
 async function openMiniCart(driver) {
-  // ADJUST: click the cart icon to open the mini-cart dropdown
+  
   const cartIcon = await driver.wait(
     until.elementLocated(By.xpath("//a[.//img[contains(@src,'cart.svg')]]")),
     TIMEOUT
@@ -89,7 +88,7 @@ async function openMiniCart(driver) {
 }
 
 async function removeCartItem(driver) {
-  // ADJUST: WooCommerce mini-cart remove link usually has class "remove_from_cart_button" or "remove"
+  
   const removeBtn = await driver.wait(
     until.elementLocated(By.css("a.remove_from_cart_button, a.remove")),
     TIMEOUT
